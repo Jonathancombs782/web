@@ -15,8 +15,7 @@ export default function useBaseEnsName({ address }: UseBaseEnsNameProps) {
 
   const { data, isLoading, refetch } = useName(
     {
-      // @ts-expect-error: query is disabled without an address
-      address: address,
+      address: address as Address | undefined,
       chain: basenameChain,
     },
     {

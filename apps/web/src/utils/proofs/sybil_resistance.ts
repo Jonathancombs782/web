@@ -123,8 +123,7 @@ export async function sybilResistantUsernameSigning(
 
   const attestations = await getAttestations(
     address,
-    // @ts-expect-error onchainkit expects a different type for Chain (??)
-    { id: chainId },
+    chainId === base.id ? base : baseSepolia,
     { schemas: [schema] },
   );
   if (!attestations?.length) {

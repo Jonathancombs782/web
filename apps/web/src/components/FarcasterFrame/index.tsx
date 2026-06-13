@@ -80,18 +80,14 @@ export default function FarcasterFrame({ url, address }: FarcasterFrameProps) {
       onSignerlessFramePress: () => {
         // Only run if `hasSigner` is set to `false`
         // This is a good place to throw an error or prompt the user to login
-        console.log(
-          'A frame button was pressed without a signer. Perhaps you want to prompt a login',
-        );
+        // TODO: Implement user login prompt
       },
       signFrameAction,
       logout() {
-        console.log('logout');
+        // TODO: Implement logout logic
       },
     },
   });
-
-  console.log({ frameState });
 
   if (!url || errorLoadingFrame) return null;
   return (
